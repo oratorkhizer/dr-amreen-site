@@ -7,9 +7,9 @@ export const ROUTES = [
   {
     path: "/",
     title:
-      "Pediatrician & Child Specialist in Hyderabad | Dr. Amreen",
+      "Pediatrician in Vijaynagar Colony, Hyderabad | Dr. Amreen, Evening OPD",
     description:
-      "Child specialist at Caspian Healthcare, Vijaynagar Colony, Hyderabad. MD Pediatrics, gold medallist. Newborns, vaccines, growth. Mon–Sat, 3–9 pm. Book online.",
+      "Child specialist near Masab Tank and Mehdipatnam. MD Pediatrics, gold medallist. Evening OPD Mon–Sat, 3–9 pm, ₹500. Free vaccine date planner. Book online.",
   },
   {
     path: "/about",
