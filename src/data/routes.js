@@ -2,9 +2,12 @@
 // crumb: the short name used in the BreadcrumbList schema.
 // pageType: schema.org page type (default WebPage). MedicalWebPage only on
 //   pages that print "Medically reviewed by Dr. Amreen".
-// sources: files whose last git commit date becomes the page's sitemap
-//   <lastmod> (scripts/build-routes.mjs). Shared data files that only change
-//   titles or contact details are left out on purpose.
+// updated: the date the page's content last changed (from full git history,
+//   13 Dec 2026). The sitemap <lastmod> is this date or the newest commit to
+//   the page's `sources`, whichever is later.
+// sources: files whose last git commit counts as a content change
+//   (scripts/build-routes.mjs). Shared data files that only change titles or
+//   contact details are left out on purpose.
 // Used by <Seo /> at runtime AND by scripts/build-routes.mjs at build
 // time so that crawlers and WhatsApp previews get the right head tags
 // without running JavaScript.
@@ -12,6 +15,7 @@
 export const ROUTES = [
   {
     path: "/",
+    updated: "2026-11-11",
     crumb: "Home",
     sources: ["src/pages/Home.jsx", "src/components/Home"],
     title:
@@ -21,6 +25,7 @@ export const ROUTES = [
   },
   {
     path: "/about",
+    updated: "2026-11-27",
     crumb: "About",
     pageType: "AboutPage",
     sources: ["src/pages/About.jsx"],
@@ -30,6 +35,7 @@ export const ROUTES = [
   },
   {
     path: "/pediatric-care",
+    updated: "2026-11-03",
     crumb: "Pediatric care",
     sources: ["src/pages/PediatricCare.jsx"],
     title: "Pediatric Care at Caspian Healthcare, Hyderabad | Dr. Amreen",
@@ -38,6 +44,7 @@ export const ROUTES = [
   },
   {
     path: "/child-health",
+    updated: "2026-11-03",
     crumb: "Parent's guide to child health",
     pageType: "CollectionPage",
     sources: ["src/pages/ChildHealth.jsx"],
@@ -47,6 +54,7 @@ export const ROUTES = [
   },
   {
     path: "/contact",
+    updated: "2026-11-04",
     crumb: "Contact",
     pageType: "ContactPage",
     sources: ["src/pages/Contact.jsx"],
@@ -56,6 +64,7 @@ export const ROUTES = [
   },
   {
     path: "/appointment",
+    updated: "2026-11-03",
     crumb: "Book an appointment",
     sources: ["src/pages/Appointment.jsx"],
     title: "Book an Appointment with Dr. Amreen, Hyderabad",
@@ -64,6 +73,7 @@ export const ROUTES = [
   },
   {
     path: "/newborn-care",
+    updated: "2026-11-03",
     crumb: "Newborn care",
     pageType: "MedicalWebPage",
     sources: ["src/home-pages/NewbornCare.jsx", "src/components/common/Article.jsx", "src/data/articles.js"],
@@ -73,6 +83,7 @@ export const ROUTES = [
   },
   {
     path: "/child-nutrition",
+    updated: "2026-11-03",
     crumb: "Child nutrition",
     pageType: "MedicalWebPage",
     sources: ["src/home-pages/ChildNutrition.jsx", "src/components/common/Article.jsx", "src/data/articles.js"],
@@ -82,6 +93,7 @@ export const ROUTES = [
   },
   {
     path: "/vaccination-guide",
+    updated: "2026-11-04",
     crumb: "Vaccination guide",
     pageType: "MedicalWebPage",
     sources: ["src/home-pages/VaccinationGuide.jsx", "src/components/common/Article.jsx", "src/data/articles.js", "src/data/vaccines.js", "src/components/common/VaccinePlanner.jsx"],
@@ -91,6 +103,7 @@ export const ROUTES = [
   },
   {
     path: "/growth-development",
+    updated: "2026-11-04",
     crumb: "Growth and development",
     pageType: "MedicalWebPage",
     sources: ["src/home-pages/GrowthDevelopment.jsx", "src/components/common/Article.jsx", "src/data/articles.js", "src/data/growth.js", "src/components/common/GrowthCalculator.jsx", "src/components/common/MilestoneChecker.jsx"],
@@ -100,6 +113,7 @@ export const ROUTES = [
   },
   {
     path: "/childhood-illnesses",
+    updated: "2026-11-03",
     crumb: "Common childhood illnesses",
     pageType: "MedicalWebPage",
     sources: ["src/home-pages/ChildhoodIllnesses.jsx", "src/components/common/Article.jsx", "src/data/articles.js"],
@@ -109,6 +123,7 @@ export const ROUTES = [
   },
   {
     path: "/new-mothers",
+    updated: "2026-11-04",
     crumb: "For new mothers",
     pageType: "MedicalWebPage",
     sources: ["src/pages/NewMothers.jsx"],

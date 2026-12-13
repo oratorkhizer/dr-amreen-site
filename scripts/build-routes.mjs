@@ -18,22 +18,36 @@ const { ROUTES: routes } = await import(
 const site = await import(new URL("../src/data/site.js", import.meta.url).href);
 const repo = join(here, "..");
 
-// Real last-changed date for a page: the date of the newest git commit that
-// touched its source files (route.sources). If git history is not available
-// in the build, the page gets no <lastmod> rather than a made-up one
-// (13 Dec 2026: before this every page carried the build date).
-const lastChanged = (route) => {
-  if (!route.sources?.length) return null;
+// Real last-changed date for a page: route.updated, or the date of the newest
+// git commit that touched its source files (route.sources) if that is later.
+// Vercel builds from a shallow clone, where the oldest commit it holds looks as
+// if it changed every file; such boundary commits are ignored, so a page that
+// did not change keeps its real date (13 Dec 2026: before this every page
+// carried the build date).
+const shallow = (() => {
   try {
-    const out = execFileSync(
-      "git",
-      ["log", "-1", "--format=%cs", "--", ...route.sources],
-      { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-    ).trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+    const gitDir = execFileSync("git", ["rev-parse", "--git-dir"], {
+      cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return new Set(readFileSync(join(repo, gitDir, "shallow"), "utf8").split(/\s+/).filter(Boolean));
   } catch {
-    return null;
+    return new Set();
   }
+})();
+const lastChanged = (route) => {
+  let best = /^\d{4}-\d{2}-\d{2}$/.test(route.updated || "") ? route.updated : null;
+  if (!route.sources?.length) return best;
+  try {
+    const [hash, date] = execFileSync(
+      "git",
+      ["log", "-1", "--format=%H %cs", "--", ...route.sources],
+      { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim().split(" ");
+    if (hash && !shallow.has(hash) && /^\d{4}-\d{2}-\d{2}$/.test(date || "") && (!best || date > best)) best = date;
+  } catch {
+    // no git in this build: keep route.updated
+  }
+  return best;
 };
 
 const urlFor = (path) => (path === "/" ? `${SITE}/` : `${SITE}${path}`);
