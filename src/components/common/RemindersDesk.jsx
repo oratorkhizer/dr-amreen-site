@@ -13,7 +13,9 @@ import { BOOKING_URL, CLINIC, DOCTOR, SUPABASE } from "../../data/site";
 
   Sending is by hand from the clinic's WhatsApp: the green button opens
   WhatsApp with the message already typed and marks that visit as sent.
-  Nothing is sent automatically.
+  The clinic line also sends these by itself each morning (Supabase function
+  amreen-vaccine-remind in the Caspian project) once the WhatsApp template
+  vaccine_due_reminder is approved; it marks visits sent the same way.
 */
 
 const DAY = 86400000;
@@ -134,6 +136,11 @@ export default function RemindersDesk({ passcode, rows, onChange }) {
         {REMIND_DAYS_BEFORE} days, or overdue by up to 4 weeks, shows under
         "Message now". Press the green button: WhatsApp opens with the message
         typed, and the visit is marked as sent.
+      </p>
+      <p className="reminders-help">
+        Once WhatsApp approves the clinic's reminder message, these go out by
+        themselves every morning at 10 from the clinic number, and each visit
+        is marked as sent here. Anyone who replies STOP is taken off the list.
       </p>
 
       <div className="enquiries-toolbar reminders-filters">
