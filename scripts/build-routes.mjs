@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = join(here, "..", "dist");
@@ -14,6 +15,66 @@ const SITE = "https://babydocamreen.com";
 const { ROUTES: routes } = await import(
   new URL("../src/data/routes.js", import.meta.url).href
 );
+const site = await import(new URL("../src/data/site.js", import.meta.url).href);
+const repo = join(here, "..");
+
+// Real last-changed date for a page: the date of the newest git commit that
+// touched its source files (route.sources). If git history is not available
+// in the build, the page gets no <lastmod> rather than a made-up one
+// (13 Dec 2026: before this every page carried the build date).
+const lastChanged = (route) => {
+  if (!route.sources?.length) return null;
+  try {
+    const out = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cs", "--", ...route.sources],
+      { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+};
+
+const urlFor = (path) => (path === "/" ? `${SITE}/` : `${SITE}${path}`);
+
+// Per-page structured data: the page itself (WebPage, or MedicalWebPage on
+// guides that name Dr. Amreen as medical reviewer) and a BreadcrumbList.
+// The site-wide Physician, Book and WebSite nodes live in index.html; these
+// point at them by @id.
+const pageSchema = (route) => {
+  const url = urlFor(route.path);
+  const type = route.pageType || "WebPage";
+  const page = {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name: route.title,
+    description: route.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${SITE}/#website` },
+    about: { "@id": `${SITE}/#physician` },
+  };
+  if (type === "MedicalWebPage") {
+    page.reviewedBy = { "@id": `${SITE}/#physician` };
+    page.audience = { "@type": "MedicalAudience", audienceType: "Patient" };
+  }
+  const graph = [page];
+  if (route.path !== "/") {
+    page.breadcrumb = { "@id": `${url}#breadcrumb` };
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: route.crumb || route.title, item: url },
+      ],
+    });
+  }
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
+    .replace(/</g, "\\u003c");
+  return `<script type="application/ld+json">${json}</script>`;
+};
 
 if (!existsSync(join(dist, "index.html"))) {
   console.error("build-routes: dist/index.html not found, did vite build run?");
@@ -64,7 +125,8 @@ for (const route of routes) {
     .replace(
       /<meta property="og:url"[^>]*>/,
       `<meta property="og:url" content="${canonical}" />`
-    );
+    )
+    .replace("</head>", () => `    ${pageSchema(route)}\n  </head>`);
 
   let body = "";
   if (render) {
@@ -101,19 +163,15 @@ writeFileSync(
     )
 );
 
-const today = new Date().toISOString().slice(0, 10);
-
 writeFileSync(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
-    .map(
-      (route) =>
-        `  <url>\n    <loc>${
-          route.path === "/" ? `${SITE}/` : `${SITE}${route.path}`
-        }</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${
-          route.path === "/" ? "1.0" : "0.7"
-        }</priority>\n  </url>`
-    )
+    .map((route) => {
+      const lastmod = lastChanged(route);
+      return `  <url>\n    <loc>${urlFor(route.path)}</loc>\n${
+        lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""
+      }  </url>`;
+    })
     .join("\n")}\n</urlset>\n`
 );
 
@@ -122,4 +180,47 @@ writeFileSync(
   `User-agent: *\nAllow: /\nDisallow: /enquiries\n\nSitemap: ${SITE}/sitemap.xml\n`
 );
 
-console.log(`build-routes: wrote ${written} route pages (${rendered} with rendered content), sitemap.xml, robots.txt`);
+// llms.txt: a plain summary for AI answer engines, built from the same data
+// files as the pages so it cannot drift from the site.
+const { DOCTOR, CLINIC, OPD, BOOK, addressOneLine, HAS_PAEDIATRIC_INPATIENT } = site;
+const pageLine = (path) => {
+  const route = routes.find((r) => r.path === path);
+  return route ? `- [${route.crumb || route.title}](${urlFor(path)}): ${route.description}` : null;
+};
+const llms = [
+  `# ${DOCTOR.name}, ${DOCTOR.speciality}, Hyderabad`,
+  "",
+  `> ${DOCTOR.name} is a ${DOCTOR.speciality.toLowerCase()} (${DOCTOR.qualifications}) who sees children at ${CLINIC.name}, ${addressOneLine}, India. ${DOCTOR.registrationCouncil} registration ${DOCTOR.registration}.`,
+  "",
+  "## Key facts",
+  `- Name: ${DOCTOR.name} (no surname is used)`,
+  `- Speciality: ${DOCTOR.speciality}`,
+  ...DOCTOR.degrees.map((d) => `- ${d.degree}: ${d.institution}`),
+  `- Honour: ${DOCTOR.honour}`,
+  `- Registration: ${DOCTOR.registrationCouncil}, ${DOCTOR.registration}`,
+  `- Clinic: ${CLINIC.name}, ${addressOneLine}`,
+  `- Phone: ${CLINIC.phone}`,
+  `- OPD: ${OPD.days}, ${OPD.hours.replace(" – ", " to ")}. ${OPD.closed}.`,
+  `- Consultation fee: Rs ${DOCTOR.consultationFee}`,
+  `- Booking: ${urlFor("/appointment")}`,
+  `- Book: ${BOOK.title}: ${BOOK.subtitle} (${BOOK.publisher}, ${BOOK.published}), ${BOOK.amazonUrl}`,
+  ...(HAS_PAEDIATRIC_INPATIENT
+    ? []
+    : [
+        `- ${CLINIC.name} does not run a paediatric inpatient ward or a paediatric emergency. For an emergency, parents should go to the nearest hospital emergency department.`,
+      ]),
+  "",
+  "## Pages",
+  ...["/", "/about", "/pediatric-care", "/appointment", "/contact"].map(pageLine),
+  "",
+  "## Guides for parents (medically reviewed by " + DOCTOR.name + ")",
+  ...["/child-health", "/newborn-care", "/child-nutrition", "/vaccination-guide", "/growth-development", "/childhood-illnesses", "/new-mothers"].map(pageLine),
+  "",
+  "The guides are general information for parents and do not replace a consultation.",
+  "",
+]
+  .filter((line) => line !== null)
+  .join("\n");
+writeFileSync(join(dist, "llms.txt"), llms);
+
+console.log(`build-routes: wrote ${written} route pages (${rendered} with rendered content), sitemap.xml, robots.txt, llms.txt`);
