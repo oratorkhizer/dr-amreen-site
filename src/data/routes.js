@@ -21,7 +21,7 @@ export const ROUTES = [
     title:
       "Pediatrician in Vijaynagar Colony, Hyderabad | Dr. Amreen, Evening OPD",
     description:
-      "Child specialist near Masab Tank and Mehdipatnam. MD Pediatrics, gold medallist. Evening OPD Mon–Sat, 3–9 pm, ₹500. Free vaccine date planner. Book online.",
+      "Child specialist near Masab Tank and Mehdipatnam. MBBS gold medallist, MD Pediatrics. Evening OPD Mon–Sat, 3–9 pm, ₹500. Free vaccine date planner. Book online.",
   },
   {
     path: "/about",
@@ -31,7 +31,7 @@ export const ROUTES = [
     sources: ["src/pages/About.jsx"],
     title: "About Dr. Amreen, Pediatrician, Hyderabad",
     description:
-      "Dr. Amreen, MBBS (Gandhi Medical College), MD Pediatrics (Osmania Medical College and Niloufer Hospital), FAGE Manipal. Gold medallist. TGMC/FMR/04064.",
+      "Dr. Amreen, MBBS (Gandhi Medical College), MD Pediatrics (Osmania Medical College and Niloufer Hospital), FAGE Manipal. Gold medallist in MBBS. TGMC/FMR/04064.",
   },
   {
     path: "/pediatric-care",

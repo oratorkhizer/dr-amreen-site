@@ -51,8 +51,8 @@ export const HomeHero = () => {
           </h1>
           <p className="hm-hero-text">
             {DOCTOR.name} sees children from the first week of life to the
-            teenage years at {CLINIC.name}, Vijaynagar Colony. Gold medallist,
-            trained at Niloufer Hospital.
+            teenage years at {CLINIC.name}, Vijaynagar Colony. MBBS gold medallist,
+            MD trained at Niloufer Hospital.
           </p>
 
           <div className="hm-actions">

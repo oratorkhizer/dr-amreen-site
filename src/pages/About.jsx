@@ -17,7 +17,7 @@ const About = () => {
             </h1>
 
             <p className="about-hero-description">
-              Gold medallist from Niloufer Hospital, author of {BOOK.title},
+              MBBS gold medallist, MD from Niloufer Hospital, author of {BOOK.title},
               and a mother of three. She sees children from the first week of
               life to the teenage years at {CLINIC.name}, Hyderabad.
             </p>
@@ -80,10 +80,10 @@ const About = () => {
               </h2>
 
               <p>
-                Dr. Amreen did her MD in Pediatrics at Niloufer Hospital,
-                Hyderabad's government hospital for women and children, and
-                finished as a gold medallist. Her MBBS is from Gandhi Medical
-                College.
+                Dr. Amreen did her MBBS at Gandhi Medical College and finished
+                as a gold medallist. She then did her MD in Pediatrics at
+                Niloufer Hospital, Hyderabad's government hospital for women
+                and children.
               </p>
 
               <p>
@@ -219,9 +219,9 @@ const About = () => {
               <p>
                 {DOCTOR.name} is a {DOCTOR.speciality.toLowerCase()} at{" "}
                 {CLINIC.name}, Vijaynagar Colony, Hyderabad. She took her MBBS
-                at Gandhi Medical College and her MD in Pediatrics at Osmania
-                Medical College and Niloufer Hospital, where she was a gold
-                medallist. She is a Fellow of the Academy of General Education,
+                at Gandhi Medical College, where she was a gold medallist, and
+                her MD in Pediatrics at Osmania Medical College and Niloufer
+                Hospital. She is a Fellow of the Academy of General Education,
                 Manipal, and is registered with the {DOCTOR.registrationCouncil}.
               </p>
 
