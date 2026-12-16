@@ -1,15 +1,16 @@
 // One-question pages, 17 December 2026. Parents search for one worry at a time,
 // and the broad guides in articles.js were too wide for Google to show.
 //
-// WHERE THE WORDS COME FROM. Nothing medical here is new. Every line repeats
-// text Dr. Amreen has already reviewed:
-//   - src/data/articles.js on this site, and
-//   - the Caspian Healthcare instruction sheets for children, "Medically
-//     reviewed by Dr. Amreen, October 2026": child-fever, child-loose-motions,
-//     child-medicines, after-vaccination (caspianhealthcare.in/instructions).
-// These pages themselves are a new arrangement, so they say so and do not claim
-// a separate review (no MedicalWebPage reviewedBy either). When she has read a
-// page, set reviewed: true on it here and pageType: "MedicalWebPage" in routes.js.
+// WHERE THE WORDS COME FROM. Six of the pages repeat text Dr. Amreen had already
+// reviewed: src/data/articles.js, and the Caspian Healthcare instruction sheets
+// child-fever, child-loose-motions, child-medicines and after-vaccination
+// (caspianhealthcare.in/instructions). child-constipation was written from
+// published guidance and approved as a draft.
+//
+// APPROVED. Dr. Khizer passed on the approval of all seven pages on 17 Dec 2026,
+// so each carries reviewed: true and MedicalWebPage in routes.js. Any change to
+// the medical words needs a fresh approval. A new page starts without
+// reviewed: true (it then says it is put together from reviewed guides).
 //
 // Paracetamol amounts are NOT printed here on purpose. The weight table lives in
 // one place, the instruction sheet, and these pages link to it.
@@ -23,6 +24,7 @@ export const TOPICS = {
   "child-fever": {
     photo: "child-fever",
     photoAlt: "A mother reading a thermometer beside her young son",
+    reviewed: true,
     eyebrow: "Parents ask",
     title: "Fever in a child",
     titleAccent: "what to do, and when to go.",
@@ -102,6 +104,7 @@ export const TOPICS = {
   "loose-motions-in-children": {
     photo: "loose-motions-in-children",
     photoAlt: "A mother giving her young daughter sips from a spoon",
+    reviewed: true,
     eyebrow: "Parents ask",
     title: "Loose motions in children",
     titleAccent: "ORS, zinc and food.",
@@ -178,6 +181,7 @@ export const TOPICS = {
   "child-cough-cold": {
     photo: "child-cough-cold",
     photoAlt: "A father sitting with his young daughter, who is sipping water",
+    reviewed: true,
     eyebrow: "Parents ask",
     title: "Cough and cold in children",
     titleAccent: "do you need a syrup?",
@@ -237,9 +241,67 @@ export const TOPICS = {
     related: ["child-fever", "childhood-illnesses", "vaccination-guide"],
   },
 
+  "child-constipation": {
+    photo: "child-constipation",
+    photoAlt: "A young girl choosing a piece of papaya beside her mother",
+    reviewed: true,
+    eyebrow: "Parents ask",
+    title: "Constipation in children",
+    titleAccent: "what helps, and when to come.",
+    intro:
+      "Constipation is common in children, and most children who have it have no underlying disease. Hard stool hurts, so the child holds it in, and it becomes harder still. Breaking that circle is the treatment.",
+    short: [
+      ["Is my child constipated?", "Look at how hard the stool is, not only how often it comes. Hard, dry or painful stools mean yes."],
+      ["My breastfed baby has not passed stool for days. Is that constipation?", "Usually not, if your baby takes only breast milk, is growing well and the stool is soft."],
+      ["Will more water fix it?", "Not by itself. Your child needs enough water every day, but extra water alone does not treat constipation."],
+      ["Can I buy a laxative?", "Please ask a doctor first. The right medicine and dose depend on age and weight."],
+    ],
+    sections: [
+      {
+        heading: "What helps at home",
+        list: [
+          "Seat your child on the toilet after meals, for about 5 minutes, without hurry and without scolding.",
+          "Give a footstool, so the feet rest flat and the knees are up.",
+          "Offer fruit, vegetables, dal and whole grains every day.",
+          "Keep milk to about 500 ml a day after one year, so that it does not replace food.",
+          "If toilet training has become a struggle, pause it for a while.",
+          "Praise the sitting, not only the result.",
+        ],
+      },
+      {
+        heading: "If a doctor prescribes a medicine",
+        paragraphs: [
+          "Give it for as long as the doctor has advised, even after the stools become soft. Treatment often takes months, and stopping early is a common reason for constipation to return.",
+        ],
+      },
+    ],
+    redFlags: {
+      emergency: true,
+      now: {
+        title: "Go to a hospital emergency department now if your child",
+        items: [
+          "Has green vomiting",
+          "Has a swollen, tight or very painful stomach",
+          "Is drowsy, or cannot keep anything down",
+        ],
+      },
+      title: "See a doctor if",
+      items: [
+        "Your baby is under 6 months old",
+        "Your baby passed the first stool more than 48 hours after birth",
+        "There is blood with the stool",
+        "Your child is not gaining weight",
+        "Stool leaks into the underwear",
+        "It has not improved with these steps in two weeks",
+      ],
+    },
+    related: ["fussy-eater", "child-nutrition", "loose-motions-in-children"],
+  },
+
   "newborn-jaundice": {
     photo: "newborn-jaundice",
     photoAlt: "A mother holding her sleeping newborn near a window",
+    reviewed: true,
     eyebrow: "Parents ask",
     title: "Jaundice in a newborn",
     titleAccent: "what is normal, what is not.",
@@ -292,6 +354,7 @@ export const TOPICS = {
   "fussy-eater": {
     photo: "fussy-eater",
     photoAlt: "A young boy looking at his plate while his mother eats beside him",
+    reviewed: true,
     eyebrow: "Parents ask",
     title: "My child does not eat",
     titleAccent: "help for fussy eating.",
@@ -345,6 +408,7 @@ export const TOPICS = {
   "after-vaccination": {
     photo: "after-vaccine",
     photoAlt: "A mother cuddling her baby after a vaccine",
+    reviewed: true,
     eyebrow: "Parents ask",
     title: "After your child's vaccine",
     titleAccent: "what is normal.",

@@ -137,7 +137,7 @@ export const ROUTES = [
     ogImage: "/og/child-fever.jpg",
     updated: "2026-12-17",
     crumb: "Fever in a child",
-    // No MedicalWebPage until she has read the page itself: see topics.js.
+    pageType: "MedicalWebPage",
     sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
     title: "Fever in a Child: What to Do, When to Go | Dr. Amreen",
     description:
@@ -148,7 +148,7 @@ export const ROUTES = [
     ogImage: "/og/loose-motions-in-children.jpg",
     updated: "2026-12-17",
     crumb: "Loose motions in children",
-    // No MedicalWebPage until she has read the page itself: see topics.js.
+    pageType: "MedicalWebPage",
     sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
     title: "Loose Motions in Children: ORS and Zinc | Dr. Amreen",
     description:
@@ -159,18 +159,29 @@ export const ROUTES = [
     ogImage: "/og/child-cough-cold.jpg",
     updated: "2026-12-17",
     crumb: "Cough and cold in children",
-    // No MedicalWebPage until she has read the page itself: see topics.js.
+    pageType: "MedicalWebPage",
     sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
     title: "Cough and Cold in Children: Need a Syrup? | Dr. Amreen",
     description:
       "Most coughs and colds settle in seven to ten days without antibiotics. Why not to buy a syrup under 5, what helps, and when to see a doctor.",
   },
   {
+    path: "/child-constipation",
+    ogImage: "/og/child-constipation.jpg",
+    updated: "2026-12-17",
+    crumb: "Constipation in children",
+    pageType: "MedicalWebPage",
+    sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
+    title: "Constipation in Children: What Helps | Dr. Amreen",
+    description:
+      "Hard or painful stools, not only how often, mean constipation. What helps at home, why water alone is not enough, and when your child needs a doctor.",
+  },
+  {
     path: "/newborn-jaundice",
     ogImage: "/og/newborn-jaundice.jpg",
     updated: "2026-12-17",
     crumb: "Jaundice in a newborn",
-    // No MedicalWebPage until she has read the page itself: see topics.js.
+    pageType: "MedicalWebPage",
     sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
     title: "Newborn Jaundice: What Is Normal? | Dr. Amreen, Hyderabad",
     description:
@@ -181,7 +192,7 @@ export const ROUTES = [
     ogImage: "/og/fussy-eater.jpg",
     updated: "2026-12-17",
     crumb: "Fussy eating",
-    // No MedicalWebPage until she has read the page itself: see topics.js.
+    pageType: "MedicalWebPage",
     sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
     title: "My Child Does Not Eat: Fussy Eating Help | Dr. Amreen",
     description:
@@ -192,7 +203,7 @@ export const ROUTES = [
     ogImage: "/og/after-vaccine.jpg",
     updated: "2026-12-17",
     crumb: "After your child's vaccine",
-    // No MedicalWebPage until she has read the page itself: see topics.js.
+    pageType: "MedicalWebPage",
     sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
     title: "Fever After Vaccination: What Is Normal | Dr. Amreen",
     description:

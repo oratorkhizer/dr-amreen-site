@@ -250,7 +250,7 @@ const llms = [
   "## Guides for parents (medically reviewed by " + DOCTOR.name + ")",
   ...["/child-health", "/newborn-care", "/child-nutrition", "/vaccination-guide", "/growth-development", "/childhood-illnesses", "/new-mothers"].map(pageLine),
   "",
-  "## One-question pages (put together from the reviewed guides and instruction sheets)",
+  "## One-question pages for parents (medically reviewed by " + DOCTOR.name + ")",
   ...Object.keys(TOPICS).map((key) => pageLine(`/${key}`)),
   "",
   "The guides are general information for parents and do not replace a consultation.",
