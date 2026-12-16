@@ -189,7 +189,7 @@ export const ROUTES = [
   },
   {
     path: "/after-vaccination",
-    ogImage: "/og/after-vaccination.jpg",
+    ogImage: "/og/after-vaccine.jpg",
     updated: "2026-12-17",
     crumb: "After your child's vaccine",
     // No MedicalWebPage until she has read the page itself: see topics.js.

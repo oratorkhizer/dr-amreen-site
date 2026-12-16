@@ -343,7 +343,7 @@ export const TOPICS = {
   },
 
   "after-vaccination": {
-    photo: "after-vaccination",
+    photo: "after-vaccine",
     photoAlt: "A mother cuddling her baby after a vaccine",
     eyebrow: "Parents ask",
     title: "After your child's vaccine",
