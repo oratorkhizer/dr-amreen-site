@@ -1,0 +1,64 @@
+/* One-question pages and the "near you" page, 17 Dec 2026. Built on Article.css. */
+.topic-short { margin-bottom: 48px; }
+.topic-short dl { margin: 0; }
+.topic-short dl > div { padding: 18px 0; border-top: 1.5px solid var(--color-border); }
+.topic-short dl > div:first-child { border-top: 0; padding-top: 0; }
+.topic-short dt {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--color-heading);
+}
+.topic-short dd {
+  margin: 6px 0 0;
+  max-width: 64ch;
+  font-size: var(--font-lg);
+  line-height: 1.65;
+  color: var(--color-text);
+}
+.topic-jump,
+.topic-link {
+  display: inline-block;
+  padding: 10px 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.topic-jump:focus-visible,
+.topic-link:focus-visible,
+.near-table a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.topic-anchor { scroll-margin-top: 120px; }
+
+.near-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+.near-table th,
+.near-table td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1.5px solid var(--color-border);
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+.near-table thead th { font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--color-muted); }
+.near-table tbody th { font-family: var(--font-heading); font-weight: 600; font-size: 18px; color: var(--color-heading); }
+.near-table td { white-space: nowrap; }
+.near-table a { display: inline-block; padding: 8px 0; color: var(--color-primary); font-weight: 600; text-underline-offset: 4px; }
+.near-note { font-size: 15px; line-height: 1.6; color: var(--color-muted); max-width: 68ch; }
+
+.child-health-quick { margin-top: 56px; }
+.child-health-quick h3 { margin: 0 0 6px; font-family: var(--font-heading); font-weight: 600; font-size: 26px; color: var(--color-heading); }
+.child-health-quick ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.child-health-quick li { border-bottom: 1.5px solid var(--color-border); }
+.child-health-quick a { display: block; padding: 16px 0; font-size: 18px; font-weight: 600; color: var(--color-primary); text-decoration: none; }
+.child-health-quick a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .child-health-quick ul { grid-template-columns: 1fr; }
+  .near-table th, .near-table td { padding-right: 8px; font-size: 16px; }
+  .near-table tbody th { font-size: 16px; }
+  .topic-short dt { font-size: 19px; }
+}

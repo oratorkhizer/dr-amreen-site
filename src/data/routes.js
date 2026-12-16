@@ -8,6 +8,7 @@
 // sources: files whose last git commit counts as a content change
 //   (scripts/build-routes.mjs). Shared data files that only change titles or
 //   contact details are left out on purpose.
+// ogImage: the page's own 1200x630 share card (default: the one in index.html).
 // Used by <Seo /> at runtime AND by scripts/build-routes.mjs at build
 // time so that crawlers and WhatsApp previews get the right head tags
 // without running JavaScript.
@@ -130,6 +131,82 @@ export const ROUTES = [
     title: "Expecting a Baby? Meet Your Pediatrician First | Dr. Amreen",
     description:
       "Meet Dr. Amreen in the last two months of pregnancy: feeding, first vaccines, jaundice, the first weeks at home, a six-week checklist and her book Dear Mama.",
+  },
+  {
+    path: "/child-fever",
+    ogImage: "/og/child-fever.jpg",
+    updated: "2026-12-17",
+    crumb: "Fever in a child",
+    // No MedicalWebPage until she has read the page itself: see topics.js.
+    sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
+    title: "Fever in a Child: What to Do, When to Go | Dr. Amreen",
+    description:
+      "What counts as a fever, what to do at home, how to give paracetamol by weight, and the signs that need a hospital. Under 3 months, go straight away.",
+  },
+  {
+    path: "/loose-motions-in-children",
+    ogImage: "/og/loose-motions-in-children.jpg",
+    updated: "2026-12-17",
+    crumb: "Loose motions in children",
+    // No MedicalWebPage until she has read the page itself: see topics.js.
+    sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
+    title: "Loose Motions in Children: ORS and Zinc | Dr. Amreen",
+    description:
+      "How much ORS to give by age, how to mix it, zinc for 14 days, what to feed, what to avoid, and the signs that need a hospital.",
+  },
+  {
+    path: "/child-cough-cold",
+    ogImage: "/og/child-cough-cold.jpg",
+    updated: "2026-12-17",
+    crumb: "Cough and cold in children",
+    // No MedicalWebPage until she has read the page itself: see topics.js.
+    sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
+    title: "Cough and Cold in Children: Need a Syrup? | Dr. Amreen",
+    description:
+      "Most coughs and colds settle in seven to ten days without antibiotics. Why not to buy a syrup under 5, what helps, and when to see a doctor.",
+  },
+  {
+    path: "/newborn-jaundice",
+    ogImage: "/og/newborn-jaundice.jpg",
+    updated: "2026-12-17",
+    crumb: "Jaundice in a newborn",
+    // No MedicalWebPage until she has read the page itself: see topics.js.
+    sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
+    title: "Newborn Jaundice: What Is Normal? | Dr. Amreen, Hyderabad",
+    description:
+      "Mild yellowness in the first week is common. Know when it needs a check: on the first day, on the palms and soles, or still there after two weeks.",
+  },
+  {
+    path: "/fussy-eater",
+    ogImage: "/og/fussy-eater.jpg",
+    updated: "2026-12-17",
+    crumb: "Fussy eating",
+    // No MedicalWebPage until she has read the page itself: see topics.js.
+    sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
+    title: "My Child Does Not Eat: Fussy Eating Help | Dr. Amreen",
+    description:
+      "Most fussy eating is a phase. What works at the table, how much milk is too much, and when weight needs a doctor's check.",
+  },
+  {
+    path: "/after-vaccination",
+    ogImage: "/og/after-vaccination.jpg",
+    updated: "2026-12-17",
+    crumb: "After your child's vaccine",
+    // No MedicalWebPage until she has read the page itself: see topics.js.
+    sources: ["src/data/topics.js", "src/components/common/TopicPage.jsx"],
+    title: "Fever After Vaccination: What Is Normal | Dr. Amreen",
+    description:
+      "Sore arm, mild fever, a small lump: what is normal after a child's vaccine, how long it lasts, what helps, and the signs that need a hospital.",
+  },
+  {
+    path: "/near-you",
+    ogImage: "/og/near-you.jpg",
+    updated: "2026-12-17",
+    crumb: "Pediatrician near you",
+    sources: ["src/pages/NearYou.jsx", "src/data/areas.js"],
+    title: "Pediatrician Near Mehdipatnam, Masab Tank, Tolichowki",
+    description:
+      "Dr. Amreen, child specialist in Vijaynagar Colony. Road distance and evening drive time from eight areas nearby. OPD Monday to Saturday, 3 pm to 9 pm, Rs 500.",
   },
 ];
 

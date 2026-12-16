@@ -265,7 +265,7 @@ export const ARTICLES = {
           "Keep fluids going. Dehydration causes more trouble than the fever itself.",
           "Use paracetamol in the dose advised for your child's weight, not their age.",
           "Do not use aspirin. Do not combine fever medicines without advice.",
-          "Any fever in a baby under three months needs to be seen the same day.",
+          "Any fever in a baby under three months needs a hospital emergency department straight away.",
         ],
       },
       {

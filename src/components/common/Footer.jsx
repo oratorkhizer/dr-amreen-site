@@ -98,6 +98,9 @@ const Footer = () => {
               <NavLink to="/vaccination-guide#vaccine-dates">Vaccine dates</NavLink>
               <NavLink to="/growth-development">Growth check</NavLink>
               <NavLink to="/new-mothers">For new mothers</NavLink>
+              <NavLink to="/child-fever">Fever in a child</NavLink>
+              <NavLink to="/loose-motions-in-children">Loose motions</NavLink>
+              <NavLink to="/near-you">How far is the clinic?</NavLink>
               <NavLink to="/contact">Contact</NavLink>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 Book a visit

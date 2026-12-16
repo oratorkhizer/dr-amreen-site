@@ -24,6 +24,9 @@ import ChildhoodIllnesses from "./home-pages/ChildhoodIllnesses";
 import ChildHealth from "./pages/ChildHealth";
 import Enquiries from "./pages/Enquiries";
 import NewMothers from "./pages/NewMothers";
+import NearYou from "./pages/NearYou";
+import TopicPage from "./components/common/TopicPage";
+import { TOPICS } from "./data/topics";
 import PhoneBar from "./components/common/PhoneBar";
 import { syncClarity } from "./lib/clarity";
 // Loaded last so the Nov 2026 look wins over older page styles.
@@ -146,6 +149,15 @@ export const routes = [
         path: "new-mothers",
         element: <NewMothers />,
       },
+      {
+        path: "near-you",
+        element: <NearYou />,
+      },
+      // key: each page mounts fresh when a parent moves from one to the next.
+      ...Object.keys(TOPICS).map((slug) => ({
+        path: slug,
+        element: <TopicPage key={slug} slug={slug} />,
+      })),
       {
         path: "enquiries",
         element: <Enquiries />,

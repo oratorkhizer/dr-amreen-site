@@ -12,14 +12,14 @@ export const HOME_QUESTIONS = [
   {
     q: "My child has a fever. When should I see a doctor?",
     a: "Under 3 months of age, any fever needs a hospital emergency department straight away. At any age, go at once if your child is very difficult to wake, is breathing fast or has a fit. Otherwise, in an older child, how they look and behave between fever spikes tells you more than the thermometer. See a doctor the same day if the fever has lasted more than three days, or comes with a rash or ear pain.",
-    to: "/childhood-illnesses",
+    to: "/child-fever",
     link: "Fever, and the signs that need emergency care",
   },
   {
     q: "Does my child need an antibiotic for a cough or cold?",
     a: "Usually not. Most coughs and colds are viral and get better in seven to ten days without antibiotics. Saline nose drops, steam, fluids and rest do more than most syrups.",
-    to: "/childhood-illnesses",
-    link: "Common childhood illnesses",
+    to: "/child-cough-cold",
+    link: "Cough and cold, and what helps",
   },
   {
     q: "We missed a vaccine. Do we have to start again?",

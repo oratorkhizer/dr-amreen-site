@@ -17,6 +17,7 @@ const { ROUTES: routes } = await import(
 );
 const site = await import(new URL("../src/data/site.js", import.meta.url).href);
 const { HOME_QUESTIONS } = await import(new URL("../src/data/homeQuestions.js", import.meta.url).href);
+const { TOPICS, topicFaq } = await import(new URL("../src/data/topics.js", import.meta.url).href);
 const repo = join(here, "..");
 
 // Real last-changed date for a page: route.updated, or the date of the newest
@@ -75,13 +76,14 @@ const pageSchema = (route) => {
     page.audience = { "@type": "MedicalAudience", audienceType: "Patient" };
   }
   const graph = [page];
-  if (route.path === "/") {
+  const faq = route.path === "/" ? HOME_QUESTIONS : topicFaq(route.path.slice(1));
+  if (faq.length) {
     graph.push({
       "@type": "FAQPage",
       "@id": `${url}#questions`,
       isPartOf: { "@id": `${url}#webpage` },
       inLanguage: "en-IN",
-      mainEntity: HOME_QUESTIONS.map(({ q, a }) => ({
+      mainEntity: faq.map(({ q, a }) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
@@ -153,6 +155,10 @@ for (const route of routes) {
     .replace(
       /<meta property="og:url"[^>]*>/,
       `<meta property="og:url" content="${canonical}" />`
+    )
+    .replace(
+      /(<meta\s+property="og:image"\s+content=")[^"]*(")/,
+      (all, a, b) => (route.ogImage ? `${a}${SITE}${route.ogImage}${b}` : all)
     )
     .replace("</head>", () => `    ${pageSchema(route)}\n  </head>`);
 
@@ -239,10 +245,13 @@ const llms = [
       ]),
   "",
   "## Pages",
-  ...["/", "/about", "/pediatric-care", "/appointment", "/contact"].map(pageLine),
+  ...["/", "/about", "/pediatric-care", "/appointment", "/contact", "/near-you"].map(pageLine),
   "",
   "## Guides for parents (medically reviewed by " + DOCTOR.name + ")",
   ...["/child-health", "/newborn-care", "/child-nutrition", "/vaccination-guide", "/growth-development", "/childhood-illnesses", "/new-mothers"].map(pageLine),
+  "",
+  "## One-question pages (put together from the reviewed guides and instruction sheets)",
+  ...Object.keys(TOPICS).map((key) => pageLine(`/${key}`)),
   "",
   "The guides are general information for parents and do not replace a consultation.",
   "",

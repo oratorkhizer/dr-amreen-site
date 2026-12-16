@@ -1,7 +1,9 @@
 import React from "react";
 import { BOOKING_URL } from "../data/site";
 import { NavLink } from "react-router-dom";
+import { TOPIC_LINKS } from "../data/topics";
 import "../styles/ChildHealth.css";
+import "../styles/Topic.css";
 
 const ChildHealth = () => {
   // Each card is a real link to a guide on this site (audit 3 Nov 2026:
@@ -184,6 +186,17 @@ const ChildHealth = () => {
                 <p>{topic.text}</p>
               </NavLink>
             ))}
+          </div>
+
+          <div className="child-health-quick">
+            <h3>One worry at a time</h3>
+            <ul>
+              {TOPIC_LINKS.map((l) => (
+                <li key={l.to}>
+                  <NavLink to={l.to}>{l.label}</NavLink>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

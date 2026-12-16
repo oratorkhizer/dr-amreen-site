@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import { ARTICLES } from "../../data/articles";
+import { TOPIC_LINKS } from "../../data/topics";
 import { DOCTOR, CLINIC, OPD, BOOKING_URL } from "../../data/site";
 import "../../styles/Article.css";
 import GrowthCalculator from "./GrowthCalculator";
@@ -194,6 +195,17 @@ const Article = ({ slug }) => {
                     </NavLink>
                   ))}
                 <NavLink to="/new-mothers">For new mothers</NavLink>
+              </nav>
+            </div>
+
+            <div className="article-card article-card-quiet">
+              <h2 className="article-card-heading">Parents ask</h2>
+              <nav className="article-card-links" aria-label="Parents ask">
+                {TOPIC_LINKS.map((l) => (
+                  <NavLink key={l.to} to={l.to}>
+                    {l.label}
+                  </NavLink>
+                ))}
               </nav>
             </div>
           </aside>
