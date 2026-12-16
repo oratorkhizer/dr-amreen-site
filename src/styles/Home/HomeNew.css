@@ -413,6 +413,24 @@
 .hm-book-text { margin: 16px 0 0; font-size: 18px; line-height: 1.65; color: var(--color-text); }
 .hm-book-meta { margin: 10px 0 0; font-size: 15px; color: var(--color-muted); }
 
+/* ---------- Parents ask (Dec 2026) ---------- */
+.hm-ask { padding: 84px 0; background: #fff; }
+.hm-ask-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 64px;
+  align-items: start;
+}
+.hm-ask-head { position: sticky; top: 110px; }
+.hm-ask-lead { margin: 18px 0 0; max-width: 340px; font-size: 17px; line-height: 1.6; color: var(--color-text); }
+.hm-ask-item { padding: 26px 0; border-top: 1.5px solid var(--color-border); }
+.hm-ask-item:first-child { padding-top: 0; border-top: 0; }
+.hm-ask-item:last-child { padding-bottom: 0; }
+.hm-ask-q { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; color: var(--color-heading); }
+.hm-ask-a { margin: 8px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.65; color: var(--color-text); }
+.hm-ask-link { display: inline-block; margin-top: 6px; padding: 8px 0; font-family: var(--font-heading); font-weight: 600; font-size: 16px; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.hm-ask-link:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+
 /* ---------- Clinic (last section before the footer, kept light) ---------- */
 .hm-clinic { padding: 84px 0; background: #fff; }
 .hm-clinic-grid {
@@ -468,6 +486,8 @@
   .hm-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-note { grid-template-columns: 1fr; }
   .hm-clinic-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hm-ask-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hm-ask-head { position: static; }
   .hm-room { max-width: 440px; }
 }
 
@@ -485,7 +505,8 @@
   .hm-hero-side { grid-template-columns: 1fr; }
   .hm-portrait { width: min(300px, 82%); }
   .hm-vax-row { grid-template-columns: 1fr; }
-  .hm-urgent, .hm-reels, .hm-tools, .hm-book, .hm-clinic { padding: 56px 0; }
+  .hm-urgent, .hm-reels, .hm-tools, .hm-ask, .hm-book, .hm-clinic { padding: 56px 0; }
+  .hm-ask-q { font-size: 20px; }
   .hm-note { padding: 28px 20px 22px; }
   .hm-note-list li { font-size: 16px; }
   .hm-reel-row { grid-auto-columns: 78%; }

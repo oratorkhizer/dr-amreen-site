@@ -16,6 +16,7 @@ const { ROUTES: routes } = await import(
   new URL("../src/data/routes.js", import.meta.url).href
 );
 const site = await import(new URL("../src/data/site.js", import.meta.url).href);
+const { HOME_QUESTIONS } = await import(new URL("../src/data/homeQuestions.js", import.meta.url).href);
 const repo = join(here, "..");
 
 // Real last-changed date for a page: route.updated, or the date of the newest
@@ -74,6 +75,19 @@ const pageSchema = (route) => {
     page.audience = { "@type": "MedicalAudience", audienceType: "Patient" };
   }
   const graph = [page];
+  if (route.path === "/") {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#questions`,
+      isPartOf: { "@id": `${url}#webpage` },
+      inLanguage: "en-IN",
+      mainEntity: HOME_QUESTIONS.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    });
+  }
   if (route.path !== "/") {
     page.breadcrumb = { "@id": `${url}#breadcrumb` };
     graph.push({

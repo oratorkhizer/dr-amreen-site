@@ -11,12 +11,13 @@ import {
   OPD,
   REELS,
 } from "../../data/site";
+import { HOME_QUESTIONS } from "../../data/homeQuestions";
 import CareIcon from "../common/CareIcon";
 import "../../styles/Home/HomeNew.css";
 
-/* Home page, Nov 2026 redesign. Six sections and nothing else:
+/* Home page, Nov 2026 redesign. Seven sections and nothing else:
    hero (with the vaccine date box), emergency note, Reels, parent tools,
-   Dear Mama, the clinic. The door frame marks sit between hero and note.
+   parents' questions (17 Dec 2026), Dear Mama, the clinic. The door frame marks sit between hero and note.
    Every Book button goes straight to her Eka page. */
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -299,6 +300,35 @@ export const HomeTools = () => (
           </NavLink>
         ))}
       </nav>
+    </div>
+  </section>
+);
+
+// Questions parents ask, with the answers open on the page (no accordion), so a
+// parent, Google and an AI assistant all read the same words.
+export const HomeAsk = () => (
+  <section className="hm-ask" aria-labelledby="hm-ask-title">
+    <div className="hm-wrap hm-ask-grid">
+      <div className="hm-ask-head">
+        <p className="hm-label">Parents ask</p>
+        <h2 className="hm-title" id="hm-ask-title">
+          Short answers to <span className="hm-mark">everyday questions.</span>
+        </h2>
+        <p className="hm-ask-lead">
+          From the guides {DOCTOR.name} has reviewed. Each one links to the full guide.
+        </p>
+      </div>
+      <div className="hm-ask-list">
+        {HOME_QUESTIONS.map((x) => (
+          <article className="hm-ask-item" key={x.q}>
+            <h3 className="hm-ask-q">{x.q}</h3>
+            <p className="hm-ask-a">{x.a}</p>
+            <NavLink className="hm-ask-link" to={x.to}>
+              {x.link}
+            </NavLink>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 );

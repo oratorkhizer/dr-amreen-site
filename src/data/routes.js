@@ -15,9 +15,9 @@
 export const ROUTES = [
   {
     path: "/",
-    updated: "2026-11-11",
+    updated: "2026-12-17",
     crumb: "Home",
-    sources: ["src/pages/Home.jsx", "src/components/Home"],
+    sources: ["src/pages/Home.jsx", "src/components/Home", "src/data/homeQuestions.js"],
     title:
       "Pediatrician in Vijaynagar Colony, Hyderabad | Dr. Amreen, Evening OPD",
     description:
