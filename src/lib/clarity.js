@@ -15,7 +15,15 @@ export const clarityExcluded = (path) => EXCLUDED.some((re) => re.test(path || "
 let queued = false;
 let injected = false;
 
+// 21 December 2026: asks first. Clarity is fetched only after a yes (public/consent.js).
+let asked = false;
 function inject() {
+  if (asked || injected || clarityExcluded(window.location.pathname)) return;
+  asked = true;
+  if (window.siteConsent) window.siteConsent(begin);
+}
+
+function begin() {
   if (injected || clarityExcluded(window.location.pathname)) return;
   injected = true;
   (function (c, l, a, r, i, t, y) {

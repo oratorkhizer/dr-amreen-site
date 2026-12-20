@@ -128,8 +128,8 @@ const Footer = () => {
             a doctor.
           </p>
 
-          <p className="site-footer-small">
-            This site uses Microsoft Clarity to understand how visitors use its
+          <p className="site-footer-small" id="cookies">
+            If you say yes to the cookie question, this site uses Microsoft Clarity to understand how visitors use its
             pages, through clicks, scrolls and anonymised session replays. All
             text and form entries are masked, and no health information is
             collected. See the{" "}
@@ -139,7 +139,8 @@ const Footer = () => {
               rel="noopener noreferrer"
             >
               Microsoft privacy statement
-            </a>
+            </a>{". "}
+            <button type="button" data-cookie-choices style={{ background: "none", border: 0, padding: "4px 0", font: "inherit", color: "inherit", textDecoration: "underline", cursor: "pointer" }}>Change my cookie choice</button>
             .
           </p>
 
