@@ -78,7 +78,16 @@ const Article = ({ slug }) => {
                   </ul>
                 )}
               </section>
-              {slug === "vaccination-guide" && index === 0 && <VaccinePlanner />}
+              {slug === "vaccination-guide" && index === 0 && (
+                <>
+                  <p className="article-paragraph">
+                    <NavLink to="/vaccine-prices">
+                      See the price of each vaccine, by age
+                    </NavLink>
+                  </p>
+                  <VaccinePlanner />
+                </>
+              )}
               </React.Fragment>
             ))}
 

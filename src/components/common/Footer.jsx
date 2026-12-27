@@ -96,6 +96,7 @@ const Footer = () => {
               <NavLink to="/pediatric-care">Pediatric Care</NavLink>
               <NavLink to="/child-health">Child Health</NavLink>
               <NavLink to="/vaccination-guide#vaccine-dates">Vaccine dates</NavLink>
+              <NavLink to="/vaccine-prices">Vaccine prices</NavLink>
               <NavLink to="/growth-development">Growth check</NavLink>
               <NavLink to="/new-mothers">For new mothers</NavLink>
               <NavLink to="/child-fever">Fever in a child</NavLink>

@@ -1,0 +1,44 @@
+/* Vaccine prices by age, 27 Dec 2026. Built on Article.css and Topic.css. */
+.vp-ages { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.vp-ages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+.vp-ages a:hover { background: var(--color-primary-light); }
+.vp-ages a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.vp-group { padding-top: 40px; scroll-margin-top: 90px; }
+.vp-fees { padding-top: 48px; }
+.vp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 32px;
+  padding: 18px 0;
+  border-top: 1.5px solid var(--color-border);
+}
+.vp-row h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-heading);
+}
+.vp-row p { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--color-text); }
+.vp-row ul { list-style: none; margin: 0; padding: 0; }
+.vp-row li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0 8px; font-size: 18px; color: var(--color-text); }
+.vp-row small { display: block; font-size: 14px; font-weight: 400; color: var(--color-muted); }
+.vp-price { text-align: right; font-weight: 700; color: var(--color-heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vp-fees .near-table tbody th { font-size: 17px; }
+.vp-fees .near-table td { text-align: right; padding-right: 0; font-weight: 700; color: var(--color-heading); }
+@media (max-width: 640px) {
+  .vp-row { grid-template-columns: minmax(0, 1fr); }
+  .vp-row h3 { font-size: 18px; }
+}

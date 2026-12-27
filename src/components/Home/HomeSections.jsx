@@ -270,6 +270,7 @@ const GUIDES = [
   { to: "/newborn-care", label: "Newborn care" },
   { to: "/child-nutrition", label: "Feeding by age" },
   { to: "/vaccination-guide", label: "Vaccination guide" },
+  { to: "/vaccine-prices", label: "Vaccine prices by age" },
   { to: "/growth-development", label: "Growth and milestones" },
   { to: "/childhood-illnesses", label: "Common illnesses" },
 ];

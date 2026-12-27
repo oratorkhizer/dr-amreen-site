@@ -25,6 +25,7 @@ import ChildHealth from "./pages/ChildHealth";
 import Enquiries from "./pages/Enquiries";
 import NewMothers from "./pages/NewMothers";
 import NearYou from "./pages/NearYou";
+import VaccinePrices from "./pages/VaccinePrices";
 import TopicPage from "./components/common/TopicPage";
 import { TOPICS } from "./data/topics";
 import PhoneBar from "./components/common/PhoneBar";
@@ -152,6 +153,10 @@ export const routes = [
       {
         path: "near-you",
         element: <NearYou />,
+      },
+      {
+        path: "vaccine-prices",
+        element: <VaccinePrices />,
       },
       // key: each page mounts fresh when a parent moves from one to the next.
       ...Object.keys(TOPICS).map((slug) => ({

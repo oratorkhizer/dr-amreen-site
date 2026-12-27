@@ -1,0 +1,107 @@
+{
+ "hexaxim": {
+  "mrp": 4690,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "infanrixHexa": {
+  "mrp": 3735,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "pentaxim": {
+  "mrp": 3550,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "pentavac": {
+  "mrp": 406,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "genevac": {
+  "mrp": 42.1,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "rotasiil": {
+  "mrp": 912.89,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "pneumosil": {
+  "mrp": 2280,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "synflorix": {
+  "mrp": 2858,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "prevenar13": {
+  "mrp": 3991.05,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "fluarix": {
+  "mrp": 2499,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "typbar": {
+  "mrp": 2366,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "typhibev": {
+  "mrp": 2602.6,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "tresivac": {
+  "mrp": 725,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "hapibev": {
+  "mrp": 2514,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "havrix": {
+  "mrp": 2528,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "nexipox": {
+  "mrp": 2778,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "gardasil9": {
+  "mrp": 10850,
+  "stock": false,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "boostrix": {
+  "mrp": 1690,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "jenvac": {
+  "mrp": 710.98,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "menveo": {
+  "mrp": 4432.5,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ },
+ "rabivax": {
+  "mrp": 405.17,
+  "stock": true,
+  "on": "2026-12-27T08:55:04.217Z"
+ }
+}

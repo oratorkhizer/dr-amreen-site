@@ -18,6 +18,7 @@ const { ROUTES: routes } = await import(
 const site = await import(new URL("../src/data/site.js", import.meta.url).href);
 const { HOME_QUESTIONS } = await import(new URL("../src/data/homeQuestions.js", import.meta.url).href);
 const { TOPICS, topicFaq } = await import(new URL("../src/data/topics.js", import.meta.url).href);
+const { PRICE_QUESTIONS } = await import(new URL("../src/data/vaccinePrices.js", import.meta.url).href);
 const repo = join(here, "..");
 
 // Real last-changed date for a page: route.updated, or the date of the newest
@@ -76,7 +77,12 @@ const pageSchema = (route) => {
     page.audience = { "@type": "MedicalAudience", audienceType: "Patient" };
   }
   const graph = [page];
-  const faq = route.path === "/" ? HOME_QUESTIONS : topicFaq(route.path.slice(1));
+  const faq =
+    route.path === "/"
+      ? HOME_QUESTIONS
+      : route.path === "/vaccine-prices"
+        ? PRICE_QUESTIONS
+        : topicFaq(route.path.slice(1));
   if (faq.length) {
     graph.push({
       "@type": "FAQPage",
@@ -245,7 +251,7 @@ const llms = [
       ]),
   "",
   "## Pages",
-  ...["/", "/about", "/pediatric-care", "/appointment", "/contact", "/near-you"].map(pageLine),
+  ...["/", "/about", "/pediatric-care", "/appointment", "/contact", "/near-you", "/vaccine-prices"].map(pageLine),
   "",
   "## Guides for parents (medically reviewed by " + DOCTOR.name + ")",
   ...["/child-health", "/newborn-care", "/child-nutrition", "/vaccination-guide", "/growth-development", "/childhood-illnesses", "/new-mothers"].map(pageLine),

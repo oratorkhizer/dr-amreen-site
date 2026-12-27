@@ -219,6 +219,16 @@ export const ROUTES = [
     description:
       "Dr. Amreen, child specialist in Vijaynagar Colony. Road distance and evening drive time from eight areas nearby. OPD Monday to Saturday, 3 pm to 9 pm, Rs 500.",
   },
+  {
+    path: "/vaccine-prices",
+    ogImage: "/og/vaccine-prices.jpg",
+    updated: "2026-12-27",
+    crumb: "Vaccine prices by age",
+    sources: ["src/pages/VaccinePrices.jsx", "src/data/vaccinePrices.js"],
+    title: "Child Vaccine Prices by Age, Hyderabad | Dr. Amreen",
+    description:
+      "Which vaccines are due from birth to 18 years, and the MRP per dose of each brand: 6-in-1, rotavirus, PCV, flu, typhoid, MMR, chickenpox, HPV and more.",
+  },
 ];
 
 export const NOT_FOUND = {
